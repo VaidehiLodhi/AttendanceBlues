@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// prisma/schema.prisma
+datasource db {
+  provider  = "postgresql"
+  url  	    = env("DATABASE_URL")
+  // uncomment next line if you use Prisma <5.10
+  // directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  CANCELLED
+}
+
+enum DaysOfWeek {
+  MONDAY
+  TUEDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+model User {
+  id Int  @id @default(autoincrement())
+  name String
+  email String  @unique
+  password String
+  createdAT DateTime @default(now())
+
+  //a student can attend many timetables lots
+  timetable Timetable[] @relation("UserTimetables")
+  //a student can have many attendance records
+  attendance Attendance[]
+}
+
+model Subject {
+  id Int @id @default(autoincrement())
+  name String
+  teacher String?
+
+  //one subject can be in many slots in a timetable
+  timetable Timetable[]
+}
+
+model Timetable {
+  id Int @id @default(autoincrement())
+  dayofweek DaysOfWeek
+  startTime DateTime
+  endTime DateTime
+
+  // one subject can have many timetables.
+  subject Subject @relation(fields:[subjectId], references:[id])
+  subjectId Int
+
+  //one timetable can have many attendance records
+  attendance Attendance[]
+
+  // many students can be assigned to the same timetable
+  student User[] @relation("UserTimetables")
+}
+
+model Attendance {
+  id Int @id @default(autoincrement())
+  date DateTime
+  status AttendanceStatus
+  createdAt DateTime @default(now())
+
+  //one user can have many attendance records
+  user User @relation(fields:[userId], references:[id])
+  userId Int
+
+  //one timetable can have many attendance records
+  timetable Timetable @relation(fields:[timetableId], references: [id])
+  timetableId Int
+}
+
+
+
+
