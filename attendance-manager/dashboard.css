@@ -1,0 +1,197 @@
+@font-face {
+    font-family: "MyCustomFamilyRegular";
+    src: url("./font/B612-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "MyCustomFamilyBold" ;
+    src: url("./font/B612-Bold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "MyCustomFamilyItalics";
+    src: url("./font/B612-Italic.ttf") format("truetype");
+}
+
+body {
+    font-family: "MyCustomFamilyRegular";
+    background-color: #1E1E1E;
+    color: #F9DDFB;
+}
+
+.entirePage {
+    display:flex;
+    flex-direction: column; 
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+}
+
+.headerDiv {
+    height: 60px;
+    background: #1E1E1E;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#headerBar {
+    background-color: rgba(232, 232, 232, 0.05);
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.headerP {
+    margin: 0;
+    padding: 10px;
+    color:#F9DDFB;
+    font-size: small;
+}
+
+.headerP:hover {
+    color: #FFFFFF;
+    transition: color 0.3s ease;
+}
+
+.bodyDiv {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items:start;
+}
+
+#bodyProfile {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: space-between;
+    height: 20%;
+    width: 100%;
+}
+
+#nameNdash {
+    display: flex;
+ 
+    flex-direction: row;
+    padding: 10px;
+    width: auto;
+    margin: 10px;
+}
+
+#onlyDash {
+    margin-left: 20px;
+    margin-right: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#nameProfile {
+    font-family: "MyCustomFamilyBold";
+    font-size: xx-large;
+}
+
+.dashboardText {
+    margin: 0;
+    white-space: nowrap; /* prevents wrapping */
+    text-overflow: ellipsis; /* optional: show "..." if text overflows */
+    overflow: hidden;
+}
+
+#dateNdash {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    margin: 10px;
+}
+
+#dateText {
+    font-family: "MyCustomFamilyBold";
+    font-size:xx-large;
+}
+
+#calendar {
+    margin-left: 20px;
+    font-family: "MyCustomFamilyBold";
+    padding: 10px;
+    border-radius: 25px;
+    border: #F9DDFB;
+    background-color: #F9DDFB;
+}
+
+#subjectList {
+    margin-left: 20px;
+    font-family: "MyCustomFamilyBold";
+    padding: 10px;
+    border-radius: 25px;
+    border: #F9DDFB;
+    background-color: #F9DDFB;
+}
+
+.popover {
+    position: absolute;
+    background-color: #F9DDFB;
+    border: 1px solid #1E1E1E;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 15px;
+    width: 200px;
+    display: none;
+    z-index: 100;
+}
+
+.popover.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+}
+
+.popover-arrow {
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
+    filter: drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.1));
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

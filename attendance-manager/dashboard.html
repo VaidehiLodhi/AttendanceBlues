@@ -3,9 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
     <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-    <h1>welcome to dashboard</h1>
+    <div class="entirePage">
+        <div class="headerDiv">
+            <div id="headerBar">
+                <p class="headerP">TABLE</p>
+                <p class="headerP">TIMETABLE</p>
+                <p class="headerP">DASHBIRB</p>
+            </div>
+        </div>
+        <div class="bodyDiv">
+            <div id="bodyProfile">
+                <div id="nameNdash">
+                    <p id="nameProfile"></p>
+                    <div id="onlyDash">
+                        <p class="dashboardText"> DASHBOARD </p>
+                        <p class="dashboardText">
+                            <span>WELCOME</span> <span>BABE</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div id="dateNdash">
+                    <p id="dateText"></p>
+                    <button id="calendar">calendar</button>
+                </div>
+            </div>
+
+            <div>
+                <button class="popover-trigger" data-popover="popover1">
+                    create subjectList
+                </button>
+                <div id="popover1" class="popover">
+                    <div class="popover-arrow"></div>
+                    <button class="close-btn">&times;</button>
+                    <h3>popover</h3>
+                    <p>content yippiieee</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--<button id="logout">yippie logout</button> -->
+    <script type="module" src="script_dashboard.js"></script>
 </body>
 </html>

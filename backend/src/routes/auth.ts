@@ -3,10 +3,10 @@ import { Router } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
+const JWT_SECRET = "supersecret";
+
 const router = Router();
 const prisma = new PrismaClient();
-
-const JWT_SECRET = "supersecret";
 
 //Signup
 router.get("/signup", async(req, res) => {
@@ -49,7 +49,7 @@ router.post("/login", async(req, res)=> {
     const match = await bcrypt.compare(password, user.password);
     if (!match) return res.status(400).json({error: "invalid creds"});
 
-    const token = jwt.sign({userId: user.id}, JWT_SECRET, {expiresIn: "7d"});
+    const token = jwt.sign({userId: user.id}, JWT_SECRET as string, {expiresIn: "7d"});
     res.json({token});
 });
 
